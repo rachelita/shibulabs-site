@@ -1,0 +1,12 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["G3U64S2C2X.com.shibulabs.coachmahj"],
+        "components": [
+          { "/": "/table/*", "comment": "Friend table invites" }
+        ]
+      }
+    ]
+  }
+}

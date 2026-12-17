@@ -1,3 +1,18 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page not found | Shibu Labs</title><link rel="stylesheet" href="/styles.css"></head>
-<body><main class="hero"><div class="in"><h1>Page not found</h1><p class="lead">Oops, nothing here. <a href="/">Head home</a>.</p></div></main></body></html>
+<body><main class="hero"><div class="in" id="content"><h1>Page not found</h1><p class="lead">Oops, nothing here. <a href="/">Head home</a>.</p></div></main>
+<script>
+  // Table invites (mymahj.app/table/<code>) open MyMahj directly when it's installed.
+  // This page only shows when the app isn't installed or the link was opened outside iOS.
+  var match = location.pathname.match(/^\/table\/([0-9a-f]{32})\/?$/);
+  if (match) {
+    document.title = "Join a MyMahj table";
+    var app = "mymahj://table/" + match[1];
+    document.getElementById("content").innerHTML =
+      '<h1>You’re invited to a mahjong table</h1>' +
+      '<p class="lead">Open this invite on your iPhone with MyMahj installed to take your seat.</p>' +
+      '<p><a class="btn" href="' + app + '">Open in MyMahj</a></p>' +
+      '<p class="lead">Don’t have MyMahj yet? It’s in beta on TestFlight — ask the friend who invited you for a TestFlight invite, then tap this link again.</p>';
+  }
+</script>
+</body></html>
