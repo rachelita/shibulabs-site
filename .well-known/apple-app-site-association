@@ -4,7 +4,8 @@
       {
         "appIDs": ["G3U64S2C2X.com.shibulabs.coachmahj"],
         "components": [
-          { "/": "/table/*", "comment": "Friend table invites" }
+          { "/": "/table/*", "comment": "Friend table invites" },
+          { "/": "/invite/*", "comment": "Friend invites: open Add a friend with the code" }
         ]
       }
     ]
