@@ -2,9 +2,12 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page not found | Shibu Labs</title><link rel="stylesheet" href="/styles.css"></head>
 <body><main class="hero"><div class="in" id="content"><h1>Page not found</h1><p class="lead">Oops, nothing here. <a href="/">Head home</a>.</p></div></main>
 <script>
-  // Table invites (mymahj.app/table/<code>) open MyMahj directly when it's installed.
+  // Table invites (mymahj.app/table/<code>) and friend invites (mymahj.app/invite/<code>) open
+  // MyMahj directly when it's installed.
   // This page only shows when the app isn't installed or the link was opened outside iOS.
+  var testflight = "https://testflight.apple.com/join/1RtdV668";
   var match = location.pathname.match(/^\/table\/([0-9a-f]{32})\/?$/);
+  var invite = location.pathname.match(/^\/invite\/([A-HJ-NP-Za-hj-np-z2-9]{6})\/?$/);
   if (match) {
     document.title = "Join a MyMahj table";
     var app = "mymahj://table/" + match[1];
@@ -13,7 +16,16 @@
       '<p class="lead">Open this invite on your iPhone with MyMahj installed to take your seat.</p>' +
       '<p><a class="btn" href="' + app + '">Open in MyMahj</a></p>' +
       '<p class="lead">Don\u2019t have MyMahj yet? It\u2019s in beta: get it on TestFlight (it installs TestFlight first, then the app), then tap your invite link again.</p>' +
-      '<p><a class="btn" href="https://testflight.apple.com/join/1RtdV668">Get MyMahj on TestFlight</a></p>';
+      '<p><a class="btn" href="' + testflight + '">Get MyMahj on TestFlight</a></p>';
+  } else if (invite) {
+    var code = invite[1].toUpperCase();
+    document.title = "Add a friend on MyMahj";
+    document.getElementById("content").innerHTML =
+      '<h1>A friend wants to play mahjong with you</h1>' +
+      '<p class="lead">Their MyMahj code is <strong>' + code + '</strong>. Open this link on your iPhone with MyMahj installed to add them as a friend.</p>' +
+      '<p><a class="btn" href="mymahj://invite/' + code + '">Add friend in MyMahj</a></p>' +
+      '<p class="lead">Don’t have MyMahj yet? It’s in beta: get it on TestFlight (it installs TestFlight first, then the app), then tap your invite link again, or enter the code when you sign up. You each get a free tile set.</p>' +
+      '<p><a class="btn" href="' + testflight + '">Get MyMahj on TestFlight</a></p>';
   }
 </script>
 </body></html>
